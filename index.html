@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Mystery Merge Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ヘッダー UI -->
+  <div id="header">
+    <div id="energy-wrap">
+      <span class="label">⚡</span>
+      <span id="energy-text">100</span>
+      <span id="energy-timer"></span>
+    </div>
+    <div id="currency-wrap">
+      <span id="coin-display">💰 0</span>
+      <span id="diamond-display">💎 0</span>
+    </div>
+  </div>
+
+  <!-- リクエスト表示 -->
+  <div id="request-panel">
+    <div id="request-label">依頼</div>
+  </div>
+
+  <!-- ゲームボード -->
+  <div id="board-wrap">
+    <div id="board"></div>
+  </div>
+
+  <!-- ジェネレーターパネル -->
+  <div id="generator-panel">
+    <div id="generator-label-row">
+      <span id="generator-label">ジェネレーター</span>
+      <button id="event-btn">🗺️ イベント</button>
+      <button id="catalog-btn">📖 図鑑</button>
+      <button id="shop-btn">🛒 ショップ</button>
+    </div>
+    <div id="generators"></div>
+  </div>
+
+  <!-- アイテム図鑑ページ -->
+  <div id="catalog-screen" class="hidden">
+    <div id="catalog-header">
+      <button id="catalog-close">✕ 閉じる</button>
+      <span id="catalog-title">アイテム図鑑</span>
+    </div>
+    <div id="catalog-gen-tabs"></div>
+    <div id="catalog-list"></div>
+  </div>
+
+  <!-- ショップ画面 -->
+  <div id="shop-screen" class="hidden">
+    <div id="shop-header">
+      <button id="shop-close">✕ 閉じる</button>
+      <span id="shop-title">🛒 ショップ</span>
+    </div>
+    <div id="shop-list"></div>
+  </div>
+
+  <!-- アイテム使用モーダル -->
+  <div id="use-modal" class="hidden">
+    <div id="use-modal-box">
+      <div id="use-item-icon"></div>
+      <div id="use-item-name"></div>
+      <div id="use-item-desc"></div>
+      <div id="use-modal-btns">
+        <button id="use-btn">使用する</button>
+        <button id="cancel-btn">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- チュートリアルオーバーレイ（blocking_msgフェーズ時に盤面を覆う） -->
+  <div id="tutorial-overlay" class="hidden"></div>
+  <!-- チュートリアルメッセージパネル -->
+  <div id="tutorial-panel" class="hidden">
+    <div id="tutorial-char-wrap"><span id="tutorial-char">🕵️</span></div>
+    <div id="tutorial-msg-text"></div>
+    <div id="tutorial-tap-hint">▼ タップで続ける</div>
+  </div>
+
+  <!-- イベントマップ① 画面 -->
+  <div id="event-screen" class="hidden">
+    <div id="event-header-bar">
+      <div id="event-nav">
+        <button id="event-close">← 戻る</button>
+        <span id="event-map-title">🗺️ イベントマップ①</span>
+      </div>
+      <div id="event-currency">
+        <span id="ev-energy">⚡100</span>
+        <span id="ev-coin">💰0</span>
+        <span id="ev-diamond">💎0</span>
+      </div>
+    </div>
+    <div id="event-req-panel"></div>
+    <div id="event-board-wrap">
+      <div id="event-board"></div>
+    </div>
+    <div id="event-gen-panel">
+      <div id="event-gen-label-row">
+        <span id="event-gen-label">ジェネレーター</span>
+      </div>
+      <div id="event-generators"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
